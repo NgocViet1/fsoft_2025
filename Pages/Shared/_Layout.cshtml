@@ -1,0 +1,181 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+@await Html.PartialAsync(partialViewName: "_Toast")
+ 
+<!DOCTYPE html>
+<html lang="vi">
+ 
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - BookFinder</title>
+ 
+    <!-- Bootstrap & Custom Styles -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/BookFinder.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+ 
+    <!-- Google Fonts (optional) -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@@eonasdan/tempus-dominus@6.9.4/dist/css/tempus-dominus.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>
+.text-shadow { text-shadow: 1px 2px 8px rgba(0,0,0,0.2);}
+.btn-gradient {
+    background: linear-gradient(90deg, #4e54c8, #8f94fb);
+    color: #fff !important;
+    border: none;
+    box-shadow: 0 4px 12px rgba(78, 84, 200, 0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-gradient:hover {
+    transform: translateY(-2px) scale(1.08);
+    box-shadow: 0 8px 24px rgba(78, 84, 200, 0.3);
+    color: #fff !important;
+}
+.navbar-nav .nav-link {
+    margin-right: 10px;
+    font-weight: 500;
+    color: #fff !important;
+    transition: background 0.2s, color 0.2s;
+}
+.navbar-nav .nav-link:hover {
+    background: rgba(255,255,255,0.1);
+    color: #ffd700 !important;
+    border-radius: 8px;
+}
+.dropdown-menu {
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(78, 84, 200, 0.2);
+}
+</style>
+</head>
+ 
+<body>
+ 
+   <header>
+    <nav class="navbar navbar-expand-lg shadow-sm fixed-top" style="background: linear-gradient(90deg, #4e54c8, #8f94fb); ">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" asp-page="/Admin/AdminBooks">
+                <span class="fs-3 fw-bold text-white text-shadow">
+                    <i class="fa-solid fa-book-open me-2"></i>BookFinder
+                </span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+ 
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" asp-page="/Admin/AdminBooks">Trang chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-page="/Search">Tra cứu sách</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-page="/About">Giới thiệu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-page="/Contact">Liên hệ</a>
+                    </li>
+                </ul>
+ 
+                <ul class="navbar-nav ms-auto">
+                    @if (HttpContextAccessor.HttpContext != null &&
+                        HttpContextAccessor.HttpContext.Session.GetString("FullName") != null)
+                    {
+                        var Fullname = HttpContextAccessor.HttpContext.Session.GetString("FullName");
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-white" href="#" id="userDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fa-solid fa-circle-user me-1"></i>
+                                Xin chào, <strong>@Fullname</strong>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                <li><a class="dropdown-item" asp-page="/Profile">Trang cá nhân</a></li>
+                                <li><a class="dropdown-item" asp-page="/Settings">Cài đặt</a></li>
+                                <li>
+                                    <hr class="dropdown-divider" />
+                                </li>
+                                <li>
+                                    <form asp-page="/Account/Login" asp-page-handler="Logout" method="post"
+                                        class="px-3">
+                                        <button type="submit" class="btn btn-danger w-100">Đăng xuất</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="btn btn-gradient btn-sm px-4 py-2 rounded-pill shadow-lg d-flex align-items-center gap-2"
+                               asp-page="/Account/Login" style="font-weight: 500;">
+                                <i class="fa fa-sign-in-alt"></i>
+                                <span>Đăng nhập</span>
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+ 
+ 
+ 
+    <main class="container py-4" style="padding-top: 70px !important;">
+ 
+        @RenderBody()
+    </main>
+ 
+    <footer class="footer text-center text-muted">
+        <div class="container">
+            &copy; 2025 - BookFinder | <a asp-area="" asp-page="/Privacy">Chính sách bảo mật</a>
+        </div>
+    </footer>
+   
+    <!-- Scripts -->
+    <script src="https://unpkg.com/@@popperjs/core@2"></script>
+ 
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+ 
+        <script src="https://cdn.jsdelivr.net/npm/@@eonasdan/tempus-dominus@6.9.4/dist/js/tempus-dominus.min.js" crossorigin="anonymous"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const publishYearPickerElement = document.getElementById('publishyear-picker');
+ 
+        if (publishYearPickerElement) {
+            new tempusDominus.TempusDominus(publishYearPickerElement, {
+                display: {
+                    viewMode: 'years', // Chế độ xem mặc định là NĂM
+                    components: {
+                        decades: true,
+                        year: true,    
+                        month: false,  
+                        date: false,  
+                        hours: false,
+                        minutes: false,
+                        seconds: false
+                    }
+                },
+                localization: {
+                    format: 'yyyy'
+                }
+            });
+        }
+    });
+</script>
+ 
+        @await Html.PartialAsync(partialViewName: "_Tooltip")
+ 
+    @await RenderSectionAsync("Scripts", required: false)
+    @* @await Html.PartialAsync(partialViewName: "_Tooltip") *@
+ 
+</body>
+ 
+</html>

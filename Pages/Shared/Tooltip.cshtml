@@ -1,0 +1,83 @@
+<div id="tooltip" role="tooltip">
+  <span class="tooltip-inner"></span>
+  <div id="arrow" data-popper-arrow></div>
+</div>
+ 
+<style>
+    #tooltip {
+        background-color: rgba(29, 29, 29, 0.9);
+        color: white;
+        padding: 8px 12px;
+        font-size: 14px;
+        font-weight: 500;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.2s ease-in-out, visibility 0.2s ease-in-out;
+        z-index: 1080;
+    }
+    #tooltip[data-show] { opacity: 1; visibility: visible; }
+    #tooltip .tooltip-inner { background-color: transparent; padding: 0; }
+    #arrow, #arrow::before { position: absolute; width: 8px; height: 8px; background: rgba(29, 29, 29, 0.9); }
+    #arrow { visibility: hidden; }
+    #arrow::before { visibility: visible; content: ''; transform: rotate(45deg); }
+    #tooltip[data-popper-placement^='top'] > #arrow { bottom: -4px; }
+    #tooltip[data-popper-placement^='bottom'] > #arrow { top: -4px; }
+    #tooltip[data-popper-placement^='left'] > #arrow { right: -4px; }
+    #tooltip[data-popper-placement^='right'] > #arrow { left: -4px; }
+</style>
+ 
+<script src="https://unpkg.com/@@popperjs/core@2"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const buttons = document.querySelectorAll('.has-tooltip');
+        const tooltipElement = document.querySelector('#tooltip');
+       
+        if (!tooltipElement) return;
+ 
+        const tooltipInner = tooltipElement.querySelector('.tooltip-inner') || tooltipElement;
+        let popperInstance = null;
+ 
+        function show(event) {
+            const button = event.currentTarget;
+           
+            const originalTitle = button.getAttribute('title');
+            if (originalTitle) {
+                button.setAttribute('data-original-title', originalTitle);
+                button.setAttribute('title', '');
+            }
+ 
+            tooltipInner.textContent = button.dataset.tooltip || button.getAttribute('data-tooltip');
+           
+            popperInstance = Popper.createPopper(button, tooltipElement, {
+                placement: 'top',
+                modifiers: [{ name: 'offset', options: { offset: [0, 8] } }],
+            });
+ 
+            tooltipElement.setAttribute('data-show', '');
+        }
+ 
+        function hide(event) {
+            const button = event.currentTarget;
+            tooltipElement.removeAttribute('data-show');
+            if (popperInstance) {
+                popperInstance.destroy();
+                popperInstance = null;
+            }
+ 
+            const originalTitle = button.getAttribute('data-original-title');
+            if (originalTitle) {
+                button.setAttribute('title', originalTitle);
+                button.removeAttribute('data-original-title');
+            }
+        }
+ 
+        buttons.forEach(button => {
+            button.addEventListener('mouseenter', show);
+            button.addEventListener('mouseleave', hide);
+            button.addEventListener('focus', show);
+            button.addEventListener('blur', hide);
+        });
+    });
+</script>

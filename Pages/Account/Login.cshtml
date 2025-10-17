@@ -1,0 +1,75 @@
+@page
+@model LoginModel
+@await Html.PartialAsync("_Toast")
+ 
+@{
+    ViewData["Title"] = "Đăng nhập & Đăng ký";
+    Layout = null;
+}
+ 
+<head>
+    <title>Slide Navbar</title>
+    <link rel="stylesheet" type="text/css" href="~/css/login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500&display=swap" rel="stylesheet">
+</head>
+<style>
+.forgot-link {
+    display: block;
+    margin-top: 10px;
+    text-align: center;
+    color: #3498db;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+ 
+.forgot-link:hover {
+    color: #1d6fa5;
+    text-decoration: underline;
+}
+</style>
+<body>
+    <div class="main">
+        <input type="checkbox" id="chk" aria-hidden="true">
+ 
+        <div class="signup">
+<form method="post" asp-page-handler="Register">
+    <label for="chk" aria-hidden="true">Sign up</label>
+   
+    <input asp-for="RegisterInput.FullName"   placeholder="Họ và tên" required="">
+   <input asp-for="RegisterInput.Username" placeholder="Tên đăng nhập" required="" />
+ 
+<input asp-for="RegisterInput.Email" placeholder="Email" required="" />
+ 
+<input asp-for="RegisterInput.Password" type="password" placeholder="Mật khẩu" required="" />
+ 
+<input asp-for="RegisterInput.ConfirmPassword" type="password" placeholder="Xác nhận mật khẩu" required="" />
+ 
+ 
+    <button type="submit">Sign up</button>
+</form>
+ 
+        </div>
+ 
+        <div class="login">
+            <form method="post" asp-page-handler="Login">
+                <label for="chk" aria-hidden="true">Login</label>
+                <input asp-for="LoginInput.Username" placeholder="Tên đăng nhập" />
+                <input asp-for="LoginInput.Password" type="password" placeholder="Mật khẩu" />
+                <button type="submit">Đăng nhập</button>
+            </form>
+                <a asp-page="/Account/ForgotPassword" class="forgot-link">Quên mật khẩu?</a>
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <p style="color:red">@Model.ErrorMessage</p>
+            }
+        </div>
+    </div>
+ 
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+    }
+ 
+    @* <a asp-page="/Account/ForgotPassword">Quên mật khẩu?</a> *@
+</body>
+ 

@@ -1,0 +1,394 @@
+@page
+@model MyApp.Pages.Admin.StatisticsModel
+@{
+    var currentPage = ViewContext.RouteData.Values["page"]?.ToString();
+}
+<style>
+    body {
+        background: #e8ebf3;
+    }
+ 
+    /* Sidebar */
+    .admin-sidebar {
+        background: linear-gradient(135deg, #1e293b 80%, #3b82f6 100%);
+        color: #fff;
+        box-shadow: 2px 0 10px rgba(30, 41, 59, 0.07);
+        min-width: 220px;
+        border-right: none;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+ 
+    .admin-sidebar .fw-bold {
+        color: #fff !important;
+        letter-spacing: 2px;
+    }
+ 
+    .sidebar-link {
+        color: #cbd5e1 !important;
+        font-weight: 500;
+        border-radius: 6px;
+        padding: 10px 16px;
+        transition: background 0.2s, color 0.2s;
+    }
+ 
+    .sidebar-link:hover,
+    .sidebar-link.active {
+        background: #3b82f6;
+        color: #fff !important;
+    }
+ 
+    .sidebar-logout {
+        background: #ef4444;
+        color: #fff;
+        font-weight: 500;
+        border: none;
+        border-radius: 6px;
+        padding: 8px 0;
+        transition: background 0.2s;
+    }
+ 
+    .sidebar-logout:hover {
+        background: #dc2626;
+    }
+ 
+    .container {
+        max-width: 1400px;
+    }
+ 
+    .card {
+        border-radius: 16px;
+        background: #f8fafc;
+        border: none;
+    }
+ 
+    .card-body {
+        background: #fff;
+        border-radius: 12px;
+    }
+ 
+    .chart-container {
+        width: 100%;
+        max-width: 600px;
+        min-height: 320px;
+        padding: 1rem;
+        background: #f8f9fa;
+        border-radius: 1rem;
+        box-shadow: 0 2px 8px rgba(54, 162, 235, 0.05);
+    }
+ 
+    #categoryBarChart,
+    #authorBarChart {
+        width: 100% !important;
+        height: 320px !important;
+        max-height: 400px;
+    }
+ 
+    .btn-lg {
+        font-size: 1.1rem;
+        font-weight: 500;
+        border-radius: 8px;
+    }
+ 
+    h4 {
+        letter-spacing: 0.2px;
+    }
+ 
+    @@media (max-width: 768px) {
+        .chart-container {
+            max-width: 100%;
+            padding: 0.5rem;
+        }
+ 
+        .card {
+            padding: 0.5rem;
+        }
+    }
+</style>
+ 
+<body>
+    <div class="d-flex" style="min-height: 100vh;">
+        <!-- Sidebar -->
+        <nav class="admin-sidebar vh-100">
+            <div class="text-center py-4 border-bottom">
+                <span class="fw-bold" style="font-size:20px;">ADMIN PANEL</span>
+            </div>
+            <ul class="nav flex-column px-3 pt-3">
+                <li class="nav-item mb-2">
+                    <a class="nav-link sidebar-link @(currentPage == "/Admin/AdminBooks" ? "active" : "")"
+                        href="/Admin/AdminBooks"> <i class="bi bi-book me-2"></i> Quản lý sách
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a class="nav-link sidebar-link active" href="/Admin/Statistics">
+                        <i class="bi bi-bar-chart-line me-2"></i> Thống kê
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a class="nav-link sidebar-link" href="/Admin/AdminBook">
+                        <i class="bi bi-tags me-2"></i> Quản lý danh mục
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a class="nav-link sidebar-link" href="/Admin/AdminUsers">
+                        <i class="bi bi-people me-2"></i> Quản lý người dùng
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a class="nav-link sidebar-link" href="/AdminSettings">
+                        <i class="bi bi-gear me-2"></i> Cài đặt
+                    </a>
+                </li>
+                <li class="nav-item mt-4">
+                    <form asp-page="/Account/Login" asp-page-handler="Logout" method="post">
+                        <button type="submit" class="sidebar-logout w-100">
+                            <i class="bi bi-box-arrow-right me-2"></i> Đăng xuất
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        </nav>
+ 
+        <!-- Main content -->
+        <div class="flex-grow-1">
+            <div class="container py-4">
+                <h2 class="text-center mb-4 fw-bold text-primary" style="font-size:26px;letter-spacing:1px;">Thống kê
+                    tổng quan kho sách BookFinder</h2>
+ 
+                <div class="row mb-4">
+                    <div class="col-md-4 mb-2">
+                        <div class="card text-center shadow-sm py-3">
+                            <div class="card-body">
+                                <h6 class="text-secondary mb-1">Tổng số sách</h6>
+                                <h3 class="fw-bold text-primary mb-0">@Model.TotalBooks</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <div class="card text-center shadow-sm py-3">
+                            <div class="card-body">
+                                <h6 class="text-secondary mb-1">Tổng số tác giả</h6>
+                                <h3 class="fw-bold text-danger mb-0">@Model.TotalAuthors</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <div class="card text-center shadow-sm py-3">
+                            <div class="card-body">
+                                <h6 class="text-secondary mb-1">Tổng số nhà xuất bản</h6>
+                                <h3 class="fw-bold text-success mb-0">@Model.TotalPublishers</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+ 
+                <div class="row justify-content-center gx-4 gy-4">
+                    <div class="col-lg-6 col-md-8">
+                        <div class="card shadow rounded-4">
+                            <div class="card-body text-center">
+                                <h4 class="fw-bold text-primary mb-3">Thống kê theo thể loại</h4>
+                                <div class="chart-container mb-3">
+                                    <canvas id="categoryBarChart"></canvas>
+                                </div>
+                                <form method="post" asp-page-handler="ExportCategoryPdf">
+                                    <button type="submit" class="btn btn-primary btn-lg px-4 py-2 mt-2">
+                                        <i class="bi bi-file-earmark-pdf"></i> Xuất file PDF
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-8">
+                        <div class="card shadow rounded-4">
+                            <div class="card-body text-center">
+                                <h4 class="fw-bold text-danger mb-3">Thống kê theo tác giả</h4>
+                                <div class="chart-container mb-3">
+                                    <canvas id="authorBarChart"></canvas>
+                                </div>
+                                <form method="post" asp-page-handler="ExportAuthorPdf">
+                                    <button type="submit" class="btn btn-danger btn-lg px-4 py-2 mt-2">
+                                        <i class="bi bi-file-earmark-pdf"></i> Xuất file PDF
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4      row justify-content-center gx-4 gy-4">
+                    <div class="col-lg-6 col-md-8">
+                        <div class="card shadow rounded-4">
+                            <div class="card-body text-center">
+                                <h4 class="fw-bold text-info mb-3">Tỷ lệ sách theo ngôn ngữ</h4>
+                                <div class="chart-container mb-3">
+                                    <canvas id="languagePieChart"></canvas>
+                                </div>
+                                <form method="post" asp-page-handler="ExportLanguagePdf">
+                                    <button type="submit" class="btn btn-info btn-lg px-4 py-2 mt-2">
+                                        <i class="bi bi-file-earmark-pdf"></i> Xuất file PDF
+                                    </button>
+                                </form>
+ 
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-8">
+                        <div class="card shadow rounded-4">
+                            <div class="card-body text-center">
+                                <h4 class="fw-bold text-success mb-3">Tỷ lệ sách theo nhà xuất bản</h4>
+                                <div class="chart-container mb-3">
+                                    <canvas id="publisherPieChart"></canvas>
+                                </div>
+                                <form method="post" asp-page-handler="ExportPublisherPdf">
+                                    <button type="submit" class="btn btn-success btn-lg px-4 py-2 mt-2">
+                                        <i class="bi bi-file-earmark-pdf"></i> Xuất file PDF
+                                    </button>
+                                </form>
+ 
+ 
+                            </div>
+ 
+                        </div>
+ 
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+ 
+    @section Scripts {
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+            var categoryLabels = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.CategoryStats.Select(x => x.CategoryName)));
+            var categoryData = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.CategoryStats.Select(x => x.TotalBook)));
+ 
+            var authorLabels = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.AuthorStats.Select(x => x.AuthorName)));
+            var authorData = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.AuthorStats.Select(x => x.TotalBook)));
+ 
+            var ctx1 = document.getElementById('categoryBarChart').getContext('2d');
+            var categoryBarChart = new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: categoryLabels,
+                    datasets: [{
+                        label: 'Số sách',
+                        data: categoryData,
+                        backgroundColor: 'rgba(54, 162, 235, 0.6)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+ 
+            var ctx2 = document.getElementById('authorBarChart').getContext('2d');
+            var authorBarChart = new Chart(ctx2, {
+                type: 'bar',
+                data: {
+                    labels: authorLabels,
+                    datasets: [{
+                        label: 'Số sách',
+                        data: authorData,
+                        backgroundColor: 'rgba(255, 99, 132, 0.6)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+ 
+            // Pie chart: Tỷ lệ sách theo ngôn ngữ
+            var languageLabels = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.LanguageStats.Select(x => x.Language)));
+            var languageData = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.LanguageStats.Select(x => x.TotalBook)));
+ 
+            var ctxLang = document.getElementById('languagePieChart').getContext('2d');
+            var languagePieChart = new Chart(ctxLang, {
+                type: 'pie',
+                data: {
+                    labels: languageLabels,
+                    datasets: [{
+                        data: languageData,
+                        backgroundColor: [
+                            'rgba(54, 162, 235, 0.7)',
+                            'rgba(255, 99, 132, 0.7)',
+                            'rgba(255, 206, 86, 0.7)',
+                            'rgba(75, 192, 192, 0.7)',
+                            'rgba(153, 102, 255, 0.7)',
+                            'rgba(255, 159, 64, 0.7)',
+                            'rgba(100, 221, 23, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(54, 162, 235, 1)',
+                            'rgba(255, 99, 132, 1)',
+                            'rgba(255, 206, 86, 1)',
+                            'rgba(75, 192, 192, 1)',
+                            'rgba(153, 102, 255, 1)',
+                            'rgba(255, 159, 64, 1)',
+                            'rgba(100, 221, 23, 1)'
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+ 
+            // Pie chart: Tỷ lệ sách theo nhà xuất bản
+            var publisherLabels = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.PublisherStats.Select(x => x.PublisherName)));
+            var publisherData = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.PublisherStats.Select(x => x.TotalBook)));
+ 
+            var ctxPub = document.getElementById('publisherPieChart').getContext('2d');
+            var publisherPieChart = new Chart(ctxPub, {
+                type: 'pie',
+                data: {
+                    labels: publisherLabels,
+                    datasets: [{
+                        data: publisherData,
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.7)',
+                            'rgba(54, 162, 235, 0.7)',
+                            'rgba(255, 206, 86, 0.7)',
+                            'rgba(75, 192, 192, 0.7)',
+                            'rgba(153, 102, 255, 0.7)',
+                            'rgba(255, 159, 64, 0.7)',
+                            'rgba(100, 221, 23, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(255, 99, 132, 1)',
+                            'rgba(54, 162, 235, 1)',
+                            'rgba(255, 206, 86, 1)',
+                            'rgba(75, 192, 192, 1)',
+                            'rgba(153, 102, 255, 1)',
+                            'rgba(255, 159, 64, 1)',
+                            'rgba(100, 221, 23, 1)'
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+ 
+        </script>
+    }
+</body>

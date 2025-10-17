@@ -1,0 +1,167 @@
+/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
+for details on configuring this project to bundle and minify static web assets. */
+ 
+/* a.navbar-brand {
+  white-space: normal;
+  text-align: center;
+  word-break: break-all;
+}
+ 
+a {
+  color: #0077cc;
+}
+ 
+.btn-primary {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+ 
+.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+ 
+.border-top {
+  border-top: 1px solid #e5e5e5;
+}
+.border-bottom {
+  border-bottom: 1px solid #e5e5e5;
+}
+ 
+.box-shadow {
+  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+ 
+button.accept-policy {
+  font-size: 1rem;
+  line-height: inherit;
+}
+ 
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 60px;
+} */
+ 
+.navbar-nav .nav-link {
+    transition: color 0.3s ease;
+}
+.navbar-nav .nav-link:hover {
+    color: #ffd700;
+}
+ 
+Bundle and minify static assets in ASP.NET Core | Microsoft Learn
+Learn how to optimize static resources in an ASP.NET Core web application by applying bundling and minification techniques.
+ 
+@* @if (TempData["Toast"] != null)
+{
+    <div id="toast-message" style="display:none;">@TempData["Toast"]</div>
+    <style>
+        .nice-toast-noicon {
+            position: fixed;
+            top: 32px;
+            right: 32px;
+            padding: 16px 36px;
+            font-size: 1.1rem;
+            color: #fff;
+            background: linear-gradient(90deg, #38b6ff 0%, #5ee9d7 100%);
+            border-radius: 12px;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+            z-index: 9999;
+            font-family: Arial, sans-serif;
+            opacity: 1;
+            transition: opacity 0.7s;
+        }
+    </style>
+    <script>
+        window.onload = function() {
+            var toast = document.getElementById('toast-message');
+            if (toast) {
+                var toastDiv = document.createElement("div");
+                toastDiv.className = "nice-toast-noicon";
+                toastDiv.innerText = toast.innerText;
+                document.body.appendChild(toastDiv);
+ 
+                setTimeout(function() {
+                    toastDiv.style.opacity = "0";
+                }, 1800);
+                setTimeout(function() {
+                    toastDiv.remove();
+                }, 2600);
+            }
+        };
+    </script>
+} *@
+ 
+ 
+@if (TempData["ToastMessage"] != null && TempData["ToastType"] != null)
+{
+    <div id="toast-data"
+         data-message="@TempData["ToastMessage"]"
+         data-type="@TempData["ToastType"]"
+         style="display:none;">
+    </div>
+    <style>
+        .toast-base {
+            position: fixed;
+            top: 32px;
+            right: 32px;
+            padding: 16px 36px;
+            font-size: 1.1rem;
+            color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+            z-index: 9999;
+            font-family: Arial, sans-serif;
+            opacity: 1;
+            transition: opacity 0.7s, transform 0.5s;
+        }
+ 
+       
+        .toast-success {
+            background: linear-gradient(90deg, #38b6ff 0%, #5ee9d7 100%);
+        }
+ 
+       
+        .toast-error {
+            background: linear-gradient(90deg, #ff5f6d 0%, #ffc371 100%);
+        }
+ 
+       
+        .toast-warning {
+            background: linear-gradient(90deg, #ffb75e 0%, #ffdea7 100%);
+        }
+    </style>
+ 
+   
+    <script>
+        window.onload = function() {
+            var toastData = document.getElementById('toast-data');
+            if (toastData) {
+                var message = toastData.dataset.message;
+                var type = toastData.dataset.type;
+ 
+                var toastDiv = document.createElement("div");
+               
+                toastDiv.className = "toast-base toast-" + type;
+               
+                toastDiv.innerText = message;
+                document.body.appendChild(toastDiv);
+ 
+               
+                setTimeout(function() {
+                    toastDiv.style.opacity = "0";
+                    toastDiv.style.transform = "translateX(100%)";
+                }, 2500);
+                setTimeout(function() {
+                    toastDiv.remove();
+                }, 3200);
+            }
+        };
+    </script>
+}
+ 

@@ -1,0 +1,251 @@
+@page
+@model CreateModel
+@await Html.PartialAsync("_Toast")
+ 
+@{
+    ViewData["Title"] = "Thêm sách mới";
+}
+ 
+<style>
+    body {
+        background: #f3f4f6;
+    }
+ 
+    .card {
+        border-radius: 16px;
+        background: #ffffff;
+        border: none;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+ 
+    .form-label {
+        font-weight: 600;
+        color: #1e293b;
+    }
+ 
+    .form-control,
+    .form-select {
+        border-radius: 8px;
+        border: 1px solid #e5e7eb;
+        font-size: 15px;
+    }
+ 
+    .btn-primary {
+        background: linear-gradient(90deg, #2563eb 70%, #3b82f6 100%);
+        border: none;
+        border-radius: 8px;
+    }
+ 
+    .btn-outline-secondary {
+        border-radius: 8px;
+    }
+ 
+    .preview-image {
+        max-width: 150px;
+        height: auto;
+        border-radius: 8px;
+        margin-top: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+    }
+</style>
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4 p-md-5">
+                    <h2 class="card-title text-center text-primary fw-bold mb-4">Thêm sách mới</h2>
+ 
+                    <form method="post" enctype="multipart/form-data">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="BookInput.Title" class="form-label"><i
+                                        class="bi bi-book-half me-2"></i>Tiêu đề</label>
+                                <input placeholder="Tiêu đề..." type="text" class="form-control"
+                                    asp-for="BookInput.Title" required />
+ 
+                                <label asp-for="BookInput.Publishyear" class="form-label mt-3"><i
+                                        class="bi bi-calendar3 me-2"></i>Năm xuất bản</label>
+                                <div class="input-group" id="publishyear-picker" data-td-target-input="nearest"
+                                    data-td-target-toggle="nearest">
+                                    <input type="text" class="form-control" asp-for="BookInput.Publishyear"
+                                        placeholder="Chọn năm..." data-td-target="#publishyear-picker" />
+                                    <span class="input-group-text" data-td-target="#publishyear-picker"
+                                        data-td-toggle="datetimepicker">
+                                        <i class="bi bi-calendar-event"></i>
+                                    </span>
+                                </div>
+ 
+                                <label asp-for="BookInput.Pages" class="form-label mt-3"><i
+                                        class="bi bi-file-earmark-text me-2"></i>Số trang</label>
+                                <input placeholder="Số Trang..." type="number" class="form-control"
+                                    asp-for="BookInput.Pages" />
+ 
+                                <label asp-for="BookInput.ISBN" class="form-label mt-3"><i
+                                        class="bi bi-upc-scan me-2"></i>ISBN</label>
+                                <input placeholder="Mã ISBN (nếu có)..." type="text" class="form-control"
+                                    asp-for="BookInput.ISBN" />
+                            </div>
+ 
+                            <!-- Cột phải -->
+                            <div class="col-md-6">
+                                <label asp-for="BookInput.Authorid" class="form-label"><i
+                                        class="bi bi-person-fill me-2"></i>Tác giả</label>
+                                <div class="input-group">
+                                    <select class="form-select" asp-for="BookInput.Authorid"
+                                        asp-items="Model.AuthorOptions" required>
+                                        <option value="">-- Chọn tác giả --</option>
+                                    </select>
+                                    <a asp-page="/Authors/Create" class="btn btn-outline-success"
+                                        title="Thêm tác giả mới">+</a>
+                                </div>
+ 
+                                <label asp-for="BookInput.Categoryid" class="form-label mt-3"><i
+                                        class="bi bi-tags-fill me-2"></i>Thể loại</label>
+                                <div class="input-group">
+                                    <select class="form-select" asp-for="BookInput.Categoryid"
+                                        asp-items="Model.CategoryOptions" required>
+                                        <option value="">-- Chọn thể loại --</option>
+                                    </select>
+                                    <a asp-page="/Categories/Create" class="btn btn-outline-success"
+                                        title="Thêm thể loại mới">+</a>
+                                </div>
+ 
+                                <label asp-for="BookInput.Publisherid" class="form-label mt-3"><i
+                                        class="bi bi-building me-2"></i>Nhà xuất bản</label>
+                                <div class="input-group">
+                                    <select class="form-select" asp-for="BookInput.Publisherid"
+                                        asp-items="Model.PublisherOptions" required>
+                                        <option value="">-- Chọn nhà xuất bản --</option>
+                                    </select>
+                                    <a asp-page="/Publishers/Create" class="btn btn-outline-success"
+                                        title="Thêm nhà xuất bản mới">+</a>
+                                </div>
+ 
+                                <label asp-for="BookInput.Language" class="form-label mt-3"><i
+                                        class="bi bi-translate me-2"></i>Ngôn ngữ</label>
+                                <input placeholder="Ví dụ: Tiếng Việt, English..." type="text" class="form-control"
+                                    asp-for="BookInput.Language" />
+                            </div>
+ 
+                            <!-- Đường dẫn ảnh: kéo dài toàn bộ -->
+                            <div class="col-12">
+                                <label class="form-label mt-3"><i class="bi bi-image me-2"></i>Chọn cách thêm
+                                    ảnh</label>
+ 
+                                <div>
+                                    <input type="radio" name="ImageOption" id="chooseLink" value="link" checked>
+                                    <label for="chooseLink" style="margin-right: 16px;">Nhập link ảnh</label>
+                                    <input type="radio" name="ImageOption" id="chooseFile" value="file">
+                                    <label for="chooseFile">Tải ảnh lên</label>
+                                </div>
+ 
+                                <div id="inputLinkGroup" class="mt-2">
+                                    <input type="text" class="form-control" id="imageLinkInput" name="ImageLink"
+                                        placeholder="Nhập link ảnh..." />
+                                </div>
+                                <div id="inputFileGroup" class="mt-2" style="display:none;">
+                                    <input type="file" class="form-control" id="imageFileInput" name="ImageFile"
+                                        accept="image/*" />
+                                </div>
+                                <div class="text-center">
+                                    <img id="preview" class="preview-image mt-2" style="display:none;"
+                                        alt="Xem trước ảnh" />
+                                </div>
+                            </div>
+ 
+                            <!-- Mô tả: kéo dài toàn bộ -->
+                            <div class="col-12">
+                                <label asp-for="BookInput.Description" class="form-label"><i
+                                        class="bi bi-chat-left-text me-2"></i>Mô tả</label> <textarea
+                                    placeholder="Tóm tắt nội dung chính của sách..." class="form-control"
+                                    asp-for="BookInput.Description" rows="4"></textarea>
+                            </div>
+                        </div>
+ 
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <a asp-page="/Admin/AdminBooks" class="btn btn-outline-secondary px-4">Quay lại</a>
+                            <button type="submit" class="btn btn-primary fw-bold px-4">
+                                <i class="bi bi-check-lg me-2"></i>Lưu sách
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+ 
+@section Scripts {
+    <script>
+        const chooseLink = document.getElementById("chooseLink");
+        const chooseFile = document.getElementById("chooseFile");
+        const inputLinkGroup = document.getElementById("inputLinkGroup");
+        const inputFileGroup = document.getElementById("inputFileGroup");
+        const imageLinkInput = document.getElementById("imageLinkInput");
+        const imageFileInput = document.getElementById("imageFileInput");
+        const preview = document.getElementById("preview");
+ 
+        // Chuyển đổi giữa 2 lựa chọn
+        chooseLink.addEventListener("change", function () {
+            if (chooseLink.checked) {
+                inputLinkGroup.style.display = "block";
+                inputFileGroup.style.display = "none";
+                previewByLink();
+            }
+        });
+ 
+        chooseFile.addEventListener("change", function () {
+            if (chooseFile.checked) {
+                inputLinkGroup.style.display = "none";
+                inputFileGroup.style.display = "block";
+                previewByFile();
+            }
+        });
+ 
+        // Xem trước bằng link
+        function previewByLink() {
+            if (chooseLink.checked) {
+                const url = imageLinkInput.value.trim();
+                if (url) {
+                    preview.src = url;
+                    preview.style.display = "block";
+                } else {
+                    preview.style.display = "none";
+                    preview.src = "";
+                }
+            }
+        }
+        imageLinkInput.addEventListener("input", previewByLink);
+ 
+        // Xem trước bằng file
+        function previewByFile() {
+            if (chooseFile.checked && imageFileInput.files.length > 0) {
+                const file = imageFileInput.files[0];
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    preview.src = e.target.result;
+                    preview.style.display = "block";
+                }
+                reader.readAsDataURL(file);
+            } else if (chooseFile.checked) {
+                preview.style.display = "none";
+                preview.src = "";
+            }
+        }
+        imageFileInput.addEventListener("change", previewByFile);
+ 
+        // Reset khi load trang
+        document.addEventListener("DOMContentLoaded", function () {
+            preview.style.display = "none";
+            preview.src = "";
+            inputLinkGroup.style.display = "block";
+            inputFileGroup.style.display = "none";
+        });
+    </script>
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

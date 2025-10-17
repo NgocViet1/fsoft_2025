@@ -1,0 +1,75 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+/* #tooltip {
+  background-color: rgba(29, 29, 29, 0.9);
+  color: white;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+ 
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease-in-out, visibility 0.2s ease-in-out;
+  z-index: 1000;
+}
+ 
+#tooltip[data-show] {
+  opacity: 1;
+  visibility: visible;
+}
+ 
+ 
+#tooltip .tooltip-inner {
+  background-color: transparent;
+  padding: 0;
+}
+ 
+#arrow,
+#arrow::before {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #1d1d1d;
+}
+ 
+#arrow {
+  visibility: hidden;
+}
+ 
+#arrow::before {
+  visibility: visible;
+  content: '';
+  transform: rotate(45deg);
+}
+ 
+#tooltip[data-popper-placement^='top'] > #arrow { bottom: -4px; }
+#tooltip[data-popper-placement^='bottom'] > #arrow { top: -4px; }
+#tooltip[data-popper-placement^='left'] > #arrow { right: -4px; }
+#tooltip[data-popper-placement^='right'] > #arrow { left: -4px; } */

@@ -1,0 +1,36 @@
+@page
+@model CreateModel
+@await Html.PartialAsync(partialViewName: "_Toast")
+ 
+@{
+    ViewData["Title"] = "Thêm tác giả mới";
+}
+ 
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">Thêm tác giả mới</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <div class="mb-3">
+                            <label asp-for="AuthorInput.Authorname" class="form-label">Tên tác giả</label>
+                            <input asp-for="AuthorInput.Authorname" class="form-control" placeholder="Nhập tên tác giả..." />
+                            <span asp-validation-for="AuthorInput.Authorname" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="AuthorInput.Nationality" class="form-label">Quốc tịch</label>
+                            <input asp-for="AuthorInput.Nationality" class="form-control" placeholder="Nhập quốc tịch..." />
+                        </div>
+                        <div class="d-flex justify-content-end gap-2">
+                            <a asp-page="/Books/Create" class="btn btn-secondary">Hủy</a>
+                            <button type="submit" class="btn btn-primary">Lưu và quay lại</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
